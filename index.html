@@ -545,12 +545,23 @@ Aerogril landing · HTML
  
   // ---- lead sending: replace with your real endpoint ----
   function sendLead(phone, source){
-    // TODO: підключіть реальний обробник ліда, напр.:
-    // fetch('https://your-webhook-url.example/lead', {
-    //   method:'POST',
-    //   headers:{'Content-Type':'application/json'},
-    //   body: JSON.stringify({ phone, source, product:'Аерогриль з 2 тенами', price:3890, ts:Date.now() })
-    // });
+    // ==== TELEGRAM: вкажіть свої дані ====
+    const TG_BOT_TOKEN = '8952970714:AAH4fOX51obdvSppCr4GSAqHA2Ydz1Rqvdw';   // напр. 123456789:AA...
+    const TG_CHAT_ID   = '-5369753795';       // напр. 123456789 або -1001234567890 для групи
+ 
+    const text =
+      '🔥 Нова заявка — Аерогриль з 2 тенами\n' +
+      '📞 Телефон: ' + phone + '\n' +
+      '💰 Ціна: 3890 грн\n' +
+      '📍 Джерело: ' + source + '\n' +
+      '🕒 ' + new Date().toLocaleString('uk-UA');
+ 
+    fetch('https://api.telegram.org/bot' + TG_BOT_TOKEN + '/sendMessage', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: TG_CHAT_ID, text: text })
+    }).catch(function(err){ console.error('Telegram send failed:', err); });
+ 
     console.log('Lead:', phone, source);
  
     // ad conversion events — розкоментуйте після підключення пікселів у <head>
